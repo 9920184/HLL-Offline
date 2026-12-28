@@ -1,0 +1,10 @@
+map=foy_offensive_us vehicles=9 AI=1 seats=61 fast=61 AP=0 HE=0 AT=0
+bp_gmcdeucewinter_transport_c team=2 mode=0 ai=false drv=EMPTY gun=EMPTY spd=-0 gear=0 rpm=0 yaw=-93.3 pos=-45753,87955,-255
+bp_stuartwinter_c team=2 mode=0 ai=false drv=EMPTY gun=EMPTY spd=0 gear=-1 rpm=0 yaw=2.4 pos=-46635,86849,-318
+bp_gmcdeucewinter_transport_c team=2 mode=0 ai=false drv=EMPTY gun=EMPTY spd=-0 gear=0 rpm=0 yaw=-129.5 pos=19792,91937,1240
+bp_shermanwinter_m4a3_75_w_c team=2 mode=0 ai=false drv=EMPTY gun=EMPTY spd=0 gear=0 rpm=0 yaw=0.0 pos=0,0,0
+bp_shermanwinter_m4a3_75_w_c team=2 mode=1 ai=true drv=AI gun=AI spd=482 gear=3 rpm=2715 yaw=-27.3 pos=14161,43868,-411
+bp_shermanwinter_m4a3_75_w_c team=2 mode=0 ai=false drv=EMPTY gun=EMPTY spd=0 gear=-1 rpm=0 yaw=-25.8 pos=17987,93383,1207
+bp_greyhoundwinter_c team=2 mode=0 ai=false drv=EMPTY gun=EMPTY spd=0 gear=0 rpm=0 yaw=-56.5 pos=45142,92629,1223
+bp_gmcdeucewinter_supply_c team=2 mode=0 ai=false drv=EMPTY gun=EMPTY spd=-0 gear=0 rpm=0 yaw=-100.0 pos=19372,93999,1223
+bp_gmcdeucewinter_transport_c team=2 mode=0 ai=false drv=EMPTY gun=EMPTY spd=0 gear=0 rpm=0 yaw=2.1 pos=46317,91740,1158
