@@ -400,8 +400,7 @@ function logEosCall(name, max) {
 function hookAntiCheatClient() {
     const resultFns = [
         ['EOS_AntiCheatClient_BeginSession', ['pointer', 'pointer']],
-        ['EOS_AntiCheatClient_EndSession', ['pointer']],
-        ['EOS_AntiCheatClient_PollStatus', ['pointer', 'pointer']],
+        ['EOS_AntiCheatClient_EndSession', ['pointer', 'pointer']],
         ['EOS_AntiCheatClient_ReceiveMessageFromServer', ['pointer', 'pointer']],
         ['EOS_AntiCheatClient_RegisterPeer', ['pointer', 'pointer']],
         ['EOS_AntiCheatClient_UnregisterPeer', ['pointer', 'pointer']],
@@ -432,6 +431,18 @@ function hookAntiCheatClient() {
     installAcStub('EOS_AntiCheatClient_GetProtectMessageOutputLength', 'uint32', ['pointer', 'pointer'], 0);
     installAcStub('EOS_AntiCheatClient_Reserved01', 'int', ['pointer', 'pointer'], 0);
 
+    const pollAddr = findExport('EOSSDK-Win64-Shipping.dll', 'EOS_AntiCheatClient_PollStatus');
+    if (pollAddr) {
+        let pollCalls = 0;
+        const pollCb = new NativeCallback(function (handle, options, outViolation, outMessage) {
+            pollCalls++;
+            if (pollCalls <= 3) sendLog('eos.ac', 'EOS_AntiCheatClient_PollStatus called (stub #' + pollCalls + ')');
+            try { if (!outViolation.isNull()) outViolation.writeInt(0); } catch (e) {}
+            try { if (!outMessage.isNull()) outMessage.writeU8(0); } catch (e) {}
+            return 1;
+        }, 'int', ['pointer', 'pointer', 'pointer', 'pointer']);
+        try { Interceptor.replace(pollAddr, pollCb); sendLog('eos.ac', 'PollStatus stub writes Invalid/empty'); } catch (e) { sendLog('probe.err', 'replace PollStatus: ' + e); }
+    }
     const getIface = findExport('EOSSDK-Win64-Shipping.dll', 'EOS_Platform_GetAntiCheatClientInterface');
     if (getIface) {
         Interceptor.attach(getIface, {
